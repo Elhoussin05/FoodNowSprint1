@@ -1,0 +1,49 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home" text="Inici" />
+    </ion-buttons>
+    <ion-title>{{ restaurant.name }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <img [src]="restaurant.image" alt="" class="cover" />
+
+  <section class="ion-padding header">
+    <h1>{{ restaurant.name }}</h1>
+    <p class="meta">
+      {{ restaurant.cuisine }} ·
+      <ion-icon name="star-outline" aria-hidden="true" /> {{ restaurant.rating | number: '1.1-1' }} ·
+      <ion-icon name="time-outline" aria-hidden="true" /> {{ restaurant.deliveryTime }} min
+    </p>
+  </section>
+
+  @for (category of categories; track category) {
+    @if (dishesIn(category).length > 0) {
+      <ion-list>
+        <ion-list-header>
+          <h2>{{ categoryLabels[category] }}</h2>
+        </ion-list-header>
+        @for (dish of dishesIn(category); track dish.id) {
+          <ion-item [button]="dish.isAvailable" [detail]="false" routerLink="/dish" [disabled]="!dish.isAvailable">
+            <ion-label class="ion-text-wrap">
+              <h3>{{ dish.name }}</h3>
+              <p>{{ dish.description }}</p>
+              <p class="tags">
+                <fn-price-tag [amount]="dish.price" />
+                @if (dish.isVegetarian) { <ion-badge color="secondary">Vegetarià</ion-badge> }
+                @if (!dish.isAvailable) { <ion-note>No disponible avui</ion-note> }
+              </p>
+            </ion-label>
+            @if (dish.isAvailable) {
+              <ion-button slot="end" fill="solid" size="default" [attr.aria-label]="'Afegir ' + dish.name">
+                <ion-icon slot="icon-only" name="add-outline" aria-hidden="true" />
+              </ion-button>
+            }
+          </ion-item>
+        }
+      </ion-list>
+    }
+  }
+</ion-content>
