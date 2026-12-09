@@ -14,7 +14,7 @@
     <h1>{{ restaurant.name }}</h1>
     <p class="meta">
       {{ restaurant.cuisine }} ·
-      <ion-icon name="star-outline" aria-hidden="true" /> {{ restaurant.rating | number: '1.1-1' }} ·
+      <fn-rating-tag class="rating" [rating]="restaurant.rating" size="sm" /> ·
       <ion-icon name="time-outline" aria-hidden="true" /> {{ restaurant.deliveryTime }} min
     </p>
   </section>

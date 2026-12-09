@@ -11,6 +11,8 @@ import { addIcons } from 'ionicons';
 import { locationOutline, starOutline, timeOutline, bicycleOutline } from 'ionicons/icons';
 import { MenuService } from '../../services/menu.service';
 import { Restaurant } from '../../models/restaurant.model';
+import { PriceTagComponent } from '../../components/atoms/price-tag/price-tag.component';
+import { RatingBadge } from '../../components/atoms/rating-badge/rating-badge';
 
 // SOLUCIÓ DEL DIA 4 · Home adaptada del codi generat per Figma
 // - Dia 2 (kata): servei injectat, @for, cerca amb [(ngModel)], estat buit i «Només oberts»
@@ -23,7 +25,9 @@ import { Restaurant } from '../../models/restaurant.model';
     IonHeader, IonToolbar, IonTitle, IonContent, IonSearchbar,
     IonCard, IonCardHeader, IonCardTitle, IonCardSubtitle, IonCardContent,
     IonBadge, IonChip, IonLabel, IonIcon, IonToggle, IonGrid, IonRow, IonCol,
-  ],
+    PriceTagComponent,
+    RatingBadge
+],
   templateUrl: './home.page.html',
   styleUrl: './home.page.scss',
 })

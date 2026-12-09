@@ -10,6 +10,7 @@ import { addOutline, starOutline, timeOutline } from 'ionicons/icons';
 import { PriceTagComponent } from '../../components/atoms/price-tag/price-tag.component';
 import { MenuService } from '../../services/menu.service';
 import { Dish, DishCategory, DISH_CATEGORY_LABELS } from '../../models/dish.model';
+import { RatingBadge } from '../../components/atoms/rating-badge/rating-badge';
 
 // SOLUCIÓ DEL DIA 4 · Carta del restaurant
 // De moment mostra sempre el restaurant 1. A la SA3 l'id arribarà de la ruta (restaurant/:id).
@@ -21,7 +22,8 @@ const RESTAURANT_ID = 1;
     DecimalPipe, RouterLink, PriceTagComponent,
     IonHeader, IonToolbar, IonTitle, IonButtons, IonBackButton, IonContent,
     IonList, IonListHeader, IonItem, IonLabel, IonNote, IonBadge, IonButton, IonIcon,
-  ],
+    RatingBadge
+],
   templateUrl: './restaurant.page.html',
   styleUrl: './restaurant.page.scss',
 })

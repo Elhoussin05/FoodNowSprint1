@@ -53,7 +53,7 @@
             </ion-card-header>
             <ion-card-content>
               <p class="meta">
-                <span><ion-icon name="star-outline" aria-hidden="true" /> {{ r.rating | number: '1.1-1' }}</span>
+                <fn-rating-tag class="rating" [rating]="r.rating" size="sm" />
                 <span><ion-icon name="time-outline" aria-hidden="true" /> {{ r.deliveryTime }} min</span>
                 <span>
                   <ion-icon name="bicycle-outline" aria-hidden="true" />
