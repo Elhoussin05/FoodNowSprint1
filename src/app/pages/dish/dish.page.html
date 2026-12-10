@@ -19,11 +19,16 @@
     <ion-badge color="secondary">Vegetarià</ion-badge>
   }
   <p class="description">{{ dish.description }}</p>
+
+ <div class="demo-row">
+    <fn-quantity-stepper label="Prova" [(quantity)]="demoQuantity" />
+    <span>Cantitat: {{ demoQuantity }}</span>
+  </div>
 </ion-content>
 
 <!-- Acció principal fixa a baix, a l'abast del polze (llei de Fitts) -->
 <ion-footer class="ion-padding">
   <ion-button expand="block" size="large" [disabled]="!dish.isAvailable">
-    Afegir al carretó · {{ dish.price | currency: 'EUR' }}
+    Afegir al carretó · {{ dish.price * demoQuantity | currency: 'EUR' }}
   </ion-button>
 </ion-footer>

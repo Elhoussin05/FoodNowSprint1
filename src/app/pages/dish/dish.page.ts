@@ -8,6 +8,7 @@ import { addIcons } from 'ionicons';
 import { restaurantOutline } from 'ionicons/icons';
 import { PriceTagComponent } from '../../components/atoms/price-tag/price-tag.component';
 import { MenuService } from '../../services/menu.service';
+import { QuantityStepperComponent } from '../../components/molecules/quantity-stepper/quantity-stepper.component';
 
 // SOLUCIÓ DEL DIA 4 · Detall de plat
 // De moment mostra sempre el plat 101. A la SA3 l'id arribarà de la ruta (dish/:dishId).
@@ -19,13 +20,14 @@ const DISH_ID = 101;
     PriceTagComponent,
     CurrencyPipe,
     IonHeader, IonToolbar, IonTitle, IonButtons, IonBackButton, IonContent,
-    IonFooter, IonButton, IonBadge, IonIcon,
+    IonFooter, IonButton, IonBadge, IonIcon,QuantityStepperComponent,
   ],
   templateUrl: './dish.page.html',
   styleUrl: './dish.page.scss',
 })
 export class DishPage {
   private menuService = inject(MenuService);
+  demoQuantity=0;
 
   dish = this.menuService.getDish(DISH_ID)!;
   restaurant = this.menuService.getRestaurant(this.dish.restaurantId)!;

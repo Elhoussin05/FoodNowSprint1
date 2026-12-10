@@ -13,9 +13,9 @@ export type RatingTagSize = 'sm' | 'md' | 'lg';
     .rating {
       white-space: nowrap;
     }
-    .sm { font-size: var(--fn-text-sm); }
-    .md { font-size: var(--fn-text-base); }
-    .lg { font-size: var(--fn-text-xl); }
+    .sm { font-size: var(--fn-text-sm);}
+    .md { font-size: var(--fn-text-base);}
+    .lg { font-size: var(--fn-text-xl);}
   `,
 })
 export class RatingBadge {
