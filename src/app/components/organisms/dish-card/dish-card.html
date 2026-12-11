@@ -1,0 +1,18 @@
+<article class="dish-card" [class.selected]="quantity() > 0">
+    <h3><button type="button">
+        {{ dish().name }} </button> </h3>
+        <p>{{dish().description}}</p>
+    <fn-price-tag [amount]="dish().price" />
+    
+     @if (dish().isVegetarian) { 
+        <ion-badge color="secondary">Vegetarià</ion-badge> 
+    }
+    
+    @if (dish().isAvailable) {
+        <fn-quantity-stepper [quantity]="quantity()"
+        [label]="dish().name"
+        (quantityChange)="quantityChange.emit($event)" />
+    } @else {
+    <ion-note>No disponible avui </ion-note>
+    }
+</article>

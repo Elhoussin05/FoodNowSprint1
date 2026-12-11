@@ -26,7 +26,16 @@
           <h2>{{ categoryLabels[category] }}</h2>
         </ion-list-header>
         @for (dish of dishesIn(category); track dish.id) {
-          <ion-item [button]="dish.isAvailable" [detail]="false" routerLink="/dish" [disabled]="!dish.isAvailable">
+
+          <fn-dish-card
+            [dish]="dish"
+          />
+
+
+
+
+
+          <!--<ion-item [button]="dish.isAvailable" [detail]="false" routerLink="/dish" [disabled]="!dish.isAvailable">
             <ion-label class="ion-text-wrap">
               <h3>{{ dish.name }}</h3>
               <p>{{ dish.description }}</p>
@@ -41,7 +50,7 @@
                 <ion-icon slot="icon-only" name="add-outline" aria-hidden="true" />
               </ion-button>
             }
-          </ion-item>
+          </ion-item>-->
         }
       </ion-list>
     }
