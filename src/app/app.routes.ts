@@ -15,7 +15,7 @@ export const routes: Routes = [
   // Pantalles de segon nivell (fora de les pestanyes, amb botó de tornar).
   // A la SA3 passaran a ser rutes dinàmiques: restaurant/:id i dish/:dishId
   { path: 'restaurant', loadComponent: () => import('./pages/restaurant/restaurant.page').then((m) => m.RestaurantPage) },
-  { path: 'dish', loadComponent: () => import('./pages/dish/dish.page').then((m) => m.DishPage) },
+  { path: 'dish/:id', loadComponent: () => import('./pages/dish/dish.page').then((m) => m.DishPage) },
   { path: 'style-guide', loadComponent: () => import('./pages/style-guide/style-guide.page').then((m) => m.StyleGuidePage) },
   { path: '**', redirectTo: '' },
 ];

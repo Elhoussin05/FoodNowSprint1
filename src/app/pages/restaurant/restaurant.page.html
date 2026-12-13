@@ -29,6 +29,9 @@
 
           <fn-dish-card
             [dish]="dish"
+            [quantity]="quantityOf(dish.id)"
+            (quantityChange)="setQuantity(dish.id, $event)"
+            (open)="openDish(dish)"
           />
 
 

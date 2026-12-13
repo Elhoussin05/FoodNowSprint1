@@ -1,5 +1,4 @@
 import { Component, inject, input, output } from '@angular/core';
-import { MenuService } from '../../../services/menu.service';
 import { Dish } from '../../../models/dish.model';
 import { PriceTagComponent } from '../../atoms/price-tag/price-tag.component';
 import { QuantityStepperComponent } from '../../molecules/quantity-stepper/quantity-stepper.component';
@@ -19,6 +18,8 @@ export class DishCard {
   maxQuantity=input(10);
 
   quantityChange = output<number>();
+
+  open = output<void>();
 
   
 

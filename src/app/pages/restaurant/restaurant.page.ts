@@ -1,6 +1,6 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { DecimalPipe } from '@angular/common';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import {
   IonHeader, IonToolbar, IonTitle, IonButtons, IonBackButton, IonContent,
   IonList, IonListHeader, IonItem, IonLabel, IonNote, IonBadge, IonButton, IonIcon,
@@ -31,13 +31,14 @@ const RESTAURANT_ID = 1;
 })
 export class RestaurantPage {
   private menuService = inject(MenuService);
+  quantities = signal<Record<number, number >>({});
 
   restaurant = this.menuService.getRestaurant(RESTAURANT_ID)!;
   dishes: Dish[] = this.menuService.getDishes(RESTAURANT_ID);
   categories: DishCategory[] = ['starters', 'mains', 'desserts', 'drinks'];
   categoryLabels = DISH_CATEGORY_LABELS;
 
-  constructor() {
+  constructor(private router: Router) {
     addIcons({ addOutline, starOutline, timeOutline });
   }
 
@@ -45,7 +46,17 @@ export class RestaurantPage {
     return this.dishes.filter((d) => d.category === category);
   }
 
-  quantityOf(id:number){
-    
+  quantityOf(id: number): number {
+    return this.quantities()[id] ?? 0;
   }
+
+  setQuantity(id: number, q: number): void {
+    this.quantities.update((current) => ({ ...current, [id]: q }),
+      );
+  }
+
+  openDish(dish: Dish): void {
+    this.router.navigate(['/dish', dish.id]);
+  }
+
 }

@@ -1,5 +1,5 @@
 <article class="dish-card" [class.selected]="quantity() > 0">
-    <h3><button type="button">
+    <h3><button type="button" (click)="open.emit()">
         {{ dish().name }} </button> </h3>
         <p>{{dish().description}}</p>
     <fn-price-tag [amount]="dish().price" />
